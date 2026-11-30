@@ -1,0 +1,398 @@
+{
+  "environment": {
+    "python": "3.10.22",
+    "pytorch": "2.9.1+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA GeForce RTX 3070 Ti",
+    "ultralytics": "8.4.219"
+  },
+  "model": {
+    "name": "YOLOv10n",
+    "pretrained_weight": "D:\\大三上内容\\机器学习实验\\期末项目\\正式实验-三模型公平对照-20261127\\weights\\yolov10n.pt",
+    "pretrained_sha256": "11287ed0735678e7ba1ac2a9b3098c049155b3fde123992e724c1264bcc16b6f",
+    "best_weight": "D:\\大三上内容\\机器学习实验\\期末项目\\第四阶段-数据清洗与基线复现\\outputs\\baseline_training\\yolov10n_m2_baseline\\weights\\best.pt",
+    "best_sha256": "10c363a1d6206005de54e4dde5e91f8090590c7109dc01976d0f9892e59ecb2f",
+    "params": 2738584,
+    "params_m": 2.739,
+    "end2end": false
+  },
+  "train_config": {
+    "data": "D:\\大三上内容\\机器学习实验\\期末项目\\数据集\\厨房四类_训练就绪版\\data.yaml",
+    "epochs": 100,
+    "batch": 16,
+    "imgsz": 640,
+    "device": "0",
+    "workers": 0,
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "momentum": 0.937,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 3.0,
+    "seed": 20261130,
+    "deterministic": true,
+    "cls_remap": false,
+    "amp": true,
+    "patience": 0,
+    "mosaic": 1.0,
+    "close_mosaic": 10,
+    "scale": 0.5,
+    "translate": 0.1,
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.7,
+    "hsv_v": 0.4,
+    "project": "D:\\大三上内容\\机器学习实验\\期末项目\\第四阶段-数据清洗与基线复现\\outputs\\baseline_training",
+    "name": "yolov10n_m2_baseline",
+    "exist_ok": true,
+    "verbose": false
+  },
+  "timing": {
+    "train_seconds": 2010.08,
+    "train_minutes": 33.5,
+    "best_epoch": 73,
+    "total_epochs": 100,
+    "val_speed_ms": {
+      "preprocess": 0.279,
+      "inference": 4.414,
+      "loss": 0.0,
+      "postprocess": 0.765
+    }
+  },
+  "val_overall": {
+    "images": 108,
+    "boxes": 115,
+    "precision": 0.8926,
+    "recall": 0.8206,
+    "map50": 0.886,
+    "map50_95": 0.5842
+  },
+  "val_per_class": [
+    {
+      "class_id": 0,
+      "class_zh": "蜈蚣",
+      "class_en": "Centipede",
+      "precision": 0.9694,
+      "recall": 0.9317,
+      "ap50": 0.9931,
+      "ap50_95": 0.6784
+    },
+    {
+      "class_id": 1,
+      "class_zh": "蟑螂",
+      "class_en": "Cockroach",
+      "precision": 0.9052,
+      "recall": 0.8681,
+      "ap50": 0.9356,
+      "ap50_95": 0.6112
+    },
+    {
+      "class_id": 2,
+      "class_zh": "鼠类",
+      "class_en": "mouse",
+      "precision": 0.765,
+      "recall": 0.5862,
+      "ap50": 0.6537,
+      "ap50_95": 0.3436
+    },
+    {
+      "class_id": 3,
+      "class_zh": "蛇",
+      "class_en": "Snake",
+      "precision": 0.9308,
+      "recall": 0.8963,
+      "ap50": 0.9618,
+      "ap50_95": 0.7034
+    }
+  ],
+  "failure_diagnosis_conf025": {
+    "conf_thresh": 0.25,
+    "iou_thresh": 0.5,
+    "per_class": {
+      "蜈蚣": {
+        "gt": 34,
+        "tp": 33,
+        "fp": 0,
+        "fn": 1
+      },
+      "蟑螂": {
+        "gt": 22,
+        "tp": 20,
+        "fp": 4,
+        "fn": 2
+      },
+      "鼠类": {
+        "gt": 29,
+        "tp": 19,
+        "fp": 9,
+        "fn": 10
+      },
+      "蛇": {
+        "gt": 30,
+        "tp": 28,
+        "fp": 5,
+        "fn": 2
+      }
+    },
+    "total_gt": 115,
+    "total_tp": 100,
+    "total_fp": 18,
+    "total_fn": 15,
+    "failure_image_count": 19,
+    "failure_cases": [
+      {
+        "file": "000511.jpg",
+        "gt_classes": [
+          "鼠类"
+        ],
+        "gt_count": 4,
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.3698
+      },
+      {
+        "file": "000685.jpg",
+        "gt_classes": [
+          "蟑螂"
+        ],
+        "gt_count": 1,
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.4946
+      },
+      {
+        "file": "000096.jpg",
+        "gt_classes": [
+          "鼠类"
+        ],
+        "gt_count": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.8432
+      },
+      {
+        "file": "000095.jpg",
+        "gt_classes": [
+          "鼠类"
+        ],
+        "gt_count": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.811
+      },
+      {
+        "file": "000147.jpg",
+        "gt_classes": [
+          "鼠类"
+        ],
+        "gt_count": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.5592
+      },
+      {
+        "file": "000222.jpg",
+        "gt_classes": [
+          "蟑螂"
+        ],
+        "gt_count": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.4979
+      },
+      {
+        "file": "000144.jpg",
+        "gt_classes": [
+          "鼠类"
+        ],
+        "gt_count": 2,
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.4037
+      },
+      {
+        "file": "000555.jpg",
+        "gt_classes": [
+          "鼠类"
+        ],
+        "gt_count": 2,
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.2975
+      },
+      {
+        "file": "000608.jpg",
+        "gt_classes": [
+          "蛇"
+        ],
+        "gt_count": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.2765
+      },
+      {
+        "file": "000022.jpg",
+        "gt_classes": [
+          "蜈蚣"
+        ],
+        "gt_count": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.0
+      },
+      {
+        "file": "000406.jpg",
+        "gt_classes": [
+          "蛇"
+        ],
+        "gt_count": 2,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "miscls": [],
+        "low_iou_hits": [
+          0.675
+        ],
+        "max_fp_conf": 0.0
+      },
+      {
+        "file": "000566.jpg",
+        "gt_classes": [
+          "鼠类"
+        ],
+        "gt_count": 2,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "miscls": [],
+        "low_iou_hits": [
+          0.635
+        ],
+        "max_fp_conf": 0.0
+      },
+      {
+        "file": "000241.jpg",
+        "gt_classes": [
+          "蟑螂"
+        ],
+        "gt_count": 1,
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "miscls": [],
+        "low_iou_hits": [
+          0.629
+        ],
+        "max_fp_conf": 0.6991
+      },
+      {
+        "file": "000171.jpg",
+        "gt_classes": [
+          "鼠类"
+        ],
+        "gt_count": 1,
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.6721
+      },
+      {
+        "file": "000213.jpg",
+        "gt_classes": [
+          "蟑螂"
+        ],
+        "gt_count": 1,
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.5666
+      },
+      {
+        "file": "000565.jpg",
+        "gt_classes": [
+          "鼠类"
+        ],
+        "gt_count": 1,
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.5488
+      },
+      {
+        "file": "000643.jpg",
+        "gt_classes": [
+          "蛇"
+        ],
+        "gt_count": 1,
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.5016
+      },
+      {
+        "file": "000379.jpg",
+        "gt_classes": [
+          "蛇"
+        ],
+        "gt_count": 1,
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.3855
+      },
+      {
+        "file": "000089.jpg",
+        "gt_classes": [
+          "蜈蚣"
+        ],
+        "gt_count": 1,
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "miscls": [],
+        "low_iou_hits": [],
+        "max_fp_conf": 0.3416
+      }
+    ]
+  }
+}

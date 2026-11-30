@@ -1,0 +1,26 @@
+# M2 统一预处理与数据增强规范配置（供 M2 基线及 M3-M4 三模型对比共用）
+dataset_version: "厨房四类_训练就绪版"
+data_yaml: "D:/大三上内容/机器学习实验/期末项目/数据集/厨房四类_训练就绪版/data.yaml"
+classes: ['Centipede', 'Cockroach', 'mouse', 'Snake']
+preprocessing:
+  color_space: "RGB"
+  input_size: 640
+  resize_mode: "letterbox_aspect_preserving"
+  pad_value: 114
+  pixel_norm: "divide_by_255_to_0_1"
+  label_format: "yolo_normalized_xywh"
+train_augmentation:
+  mosaic: 1.0
+  close_mosaic: 10
+  scale: 0.5
+  translate: 0.1
+  fliplr: 0.5
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  mixup: 0.0
+  degrees: 0.0
+eval_preprocessing:
+  random_augmentation: false
+  resize_mode: "letterbox_aspect_preserving"
+  input_size: 640

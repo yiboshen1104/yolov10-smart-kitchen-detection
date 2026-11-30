@@ -1,0 +1,325 @@
+{
+  "python": "3.10.22",
+  "data_dir": "D:\\大三上内容\\机器学习实验\\期末项目\\数据集\\厨房四类_训练就绪版",
+  "before_totals": {
+    "images": 1389,
+    "boxes": 1419,
+    "by_split_images": {
+      "test": 80,
+      "val": 109,
+      "train": 1200
+    },
+    "by_split_boxes": {
+      "train": 1222,
+      "val": 116,
+      "test": 81
+    },
+    "by_class_images": {
+      "蜈蚣": 355,
+      "蟑螂": 342,
+      "鼠类": 343,
+      "蛇": 349
+    },
+    "by_class_boxes": {
+      "蜈蚣": 355,
+      "蟑螂": 346,
+      "鼠类": 368,
+      "蛇": 350
+    }
+  },
+  "after_totals": {
+    "images": 1384,
+    "boxes": 1416,
+    "by_split_images": {
+      "test": 80,
+      "val": 108,
+      "train": 1196
+    },
+    "by_split_boxes": {
+      "train": 1220,
+      "val": 115,
+      "test": 81
+    },
+    "by_class_images": {
+      "蜈蚣": 354,
+      "蟑螂": 342,
+      "鼠类": 342,
+      "蛇": 347
+    },
+    "by_class_boxes": {
+      "蜈蚣": 354,
+      "蟑螂": 346,
+      "鼠类": 368,
+      "蛇": 348
+    }
+  },
+  "verify_metrics": {
+    "cleaned_images": 1384,
+    "cleaned_boxes": 1416,
+    "missing_pairs": 0,
+    "corrupted_images": 0,
+    "empty_labels": 0,
+    "duplicate_pixels": 0,
+    "cross_split_groups": 0,
+    "invalid_boxes": 0,
+    "duplicate_box_rows": 0,
+    "unique_source_groups": 1384,
+    "multi_obj_images": {
+      "test": 1,
+      "val": 5,
+      "train": 19
+    },
+    "manifest_sha256": "c33f1183ea0857225ae21434ea7f249aa4582552f9b2c2d2729331bf3abd9397"
+  },
+  "review_summary": {
+    "counts": {
+      "保留": 10,
+      "修框": 8,
+      "排除": 5
+    },
+    "records": [
+      {
+        "id": "9",
+        "split": "test",
+        "file": "001158.jpg",
+        "action": "保留",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "下方小虫无法认作四个目标类别，保留蜈蚣原框。"
+      },
+      {
+        "id": "25",
+        "split": "test",
+        "file": "001054.jpg",
+        "action": "修框",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "按可见触角至足尖微调。"
+      },
+      {
+        "id": "43",
+        "split": "test",
+        "file": "001075.jpg",
+        "action": "修框",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "只框可辨的鼠身与四足，管道下方细线连接不可见。"
+      },
+      {
+        "id": "59",
+        "split": "test",
+        "file": "001299.jpg",
+        "action": "修框",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "左侧为墙上投影，框贴鼠耳、身体和前足。"
+      },
+      {
+        "id": "65",
+        "split": "test",
+        "file": "001072.jpg",
+        "action": "修框",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "沿蛇头、尾和盘曲身体微调，排除下方投影。"
+      },
+      {
+        "id": "72",
+        "split": "test",
+        "file": "001236.jpg",
+        "action": "保留",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "放大原图可见蛇头及沿架延伸的蛇身，原框保留。"
+      },
+      {
+        "id": "78",
+        "split": "test",
+        "file": "gqa_2374093.jpg",
+        "action": "保留",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "手持蛇，保留并注明。"
+      },
+      {
+        "id": "79",
+        "split": "test",
+        "file": "n01729322_4964.JPEG",
+        "action": "保留",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "手持蛇，保留并注明。"
+      },
+      {
+        "id": "92",
+        "split": "val",
+        "file": "000028.jpg",
+        "action": "保留",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "近似图保留本张，剔除复核编号 101。"
+      },
+      {
+        "id": "101",
+        "split": "val",
+        "file": "000064.jpg",
+        "action": "排除",
+        "orig_boxes": 1,
+        "curr_boxes": 0,
+        "reason": "同组近似图，保留编号 92。"
+      },
+      {
+        "id": "138",
+        "split": "val",
+        "file": "000096.jpg",
+        "action": "修框",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "重新贴合可见耳背、鼻尖与尾端。"
+      },
+      {
+        "id": "174",
+        "split": "val",
+        "file": "000406.jpg",
+        "action": "保留",
+        "orig_boxes": 2,
+        "curr_boxes": 2,
+        "reason": "两条蛇各有独立框，外接矩形随弯曲身体自然重叠。"
+      },
+      {
+        "id": "834",
+        "split": "train",
+        "file": "000508.jpg",
+        "action": "保留",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "近似图保留本张，剔除复核编号 899。"
+      },
+      {
+        "id": "862",
+        "split": "train",
+        "file": "add_0380.jpg",
+        "action": "修框",
+        "orig_boxes": 1,
+        "curr_boxes": 2,
+        "reason": "两只鼠各一个框；白鼠尾巴向左横跨画底。"
+      },
+      {
+        "id": "899",
+        "split": "train",
+        "file": "add_0417.jpg",
+        "action": "排除",
+        "orig_boxes": 1,
+        "curr_boxes": 0,
+        "reason": "同组近似图，保留编号 834。"
+      },
+      {
+        "id": "932",
+        "split": "train",
+        "file": "add_0450.jpg",
+        "action": "修框",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "重框画面左上白鼠，排除下方笼条。"
+      },
+      {
+        "id": "968",
+        "split": "train",
+        "file": "add_0749.jpg",
+        "action": "排除",
+        "orig_boxes": 1,
+        "curr_boxes": 0,
+        "reason": "多只啮齿动物，物种归属与原有单框均不可靠，排除。"
+      },
+      {
+        "id": "1110",
+        "split": "train",
+        "file": "000355.jpg",
+        "action": "保留",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "近似图保留本张，剔除复核编号 1120。"
+      },
+      {
+        "id": "1120",
+        "split": "train",
+        "file": "000368.jpg",
+        "action": "排除",
+        "orig_boxes": 1,
+        "curr_boxes": 0,
+        "reason": "同组近似图，保留编号 1110。"
+      },
+      {
+        "id": "1194",
+        "split": "train",
+        "file": "000652.jpg",
+        "action": "保留",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "橙色腹面延续至盘起的尾部，未见第二个可独立确认的个体，保留来源单框。"
+      },
+      {
+        "id": "1236",
+        "split": "train",
+        "file": "add_0503.jpg",
+        "action": "保留",
+        "orig_boxes": 1,
+        "curr_boxes": 1,
+        "reason": "近似图保留本张，剔除复核编号 1305。"
+      },
+      {
+        "id": "1305",
+        "split": "train",
+        "file": "add_0572.jpg",
+        "action": "排除",
+        "orig_boxes": 1,
+        "curr_boxes": 0,
+        "reason": "同组近似图，保留编号 1236。"
+      },
+      {
+        "id": "1306",
+        "split": "train",
+        "file": "add_0573.jpg",
+        "action": "修框",
+        "orig_boxes": 1,
+        "curr_boxes": 2,
+        "reason": "给蛇口中可见的幼鼠补框，保留蛇原框。"
+      }
+    ]
+  },
+  "preprocess_config": {
+    "dataset_version": "厨房四类_训练就绪版",
+    "data_yaml": "D:/大三上内容/机器学习实验/期末项目/数据集/厨房四类_训练就绪版/data.yaml",
+    "classes": [
+      "Centipede",
+      "Cockroach",
+      "mouse",
+      "Snake"
+    ],
+    "preprocessing": {
+      "color_space": "RGB",
+      "input_size": 640,
+      "resize_mode": "letterbox_aspect_preserving",
+      "pad_value": 114,
+      "pixel_norm": "divide_by_255_to_0_1",
+      "label_format": "yolo_normalized_xywh"
+    },
+    "train_augmentation": {
+      "mosaic": 1.0,
+      "close_mosaic": 10,
+      "scale": 0.5,
+      "translate": 0.1,
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.7,
+      "hsv_v": 0.4,
+      "mixup": 0.0,
+      "degrees": 0.0
+    },
+    "eval_preprocessing": {
+      "random_augmentation": false,
+      "resize_mode": "letterbox_aspect_preserving",
+      "input_size": 640
+    }
+  }
+}
