@@ -1,0 +1,226 @@
+{
+  "images": 1384,
+  "boxes": 1416,
+  "counts": [
+    [
+      "train",
+      1196,
+      300,
+      300,
+      299,
+      298,
+      300,
+      303,
+      319,
+      298,
+      19
+    ],
+    [
+      "val",
+      108,
+      34,
+      22,
+      23,
+      29,
+      34,
+      22,
+      29,
+      30,
+      5
+    ],
+    [
+      "test",
+      80,
+      20,
+      20,
+      20,
+      20,
+      20,
+      21,
+      20,
+      20,
+      1
+    ]
+  ],
+  "sources": {
+    "inat_observation": 119,
+    "ImageNet": 641,
+    "SafetyFood": 1,
+    "GQA": 1,
+    "oid": 418,
+    "rf": 95,
+    "ab498": 26,
+    "irodent": 19,
+    "LILA": 64
+  },
+  "split_frames": {
+    "train": {
+      "width_median": 500,
+      "height_median": 500,
+      "aspect_median": 1.33,
+      "portrait_count": 127,
+      "portrait_pct": 10.6,
+      "sources": {
+        "oid": 338,
+        "inat_observation": 39,
+        "ImageNet": 637,
+        "rf": 73,
+        "ab498": 26,
+        "irodent": 19,
+        "LILA": 64
+      }
+    },
+    "val": {
+      "width_median": 1024,
+      "height_median": 748,
+      "aspect_median": 1.33,
+      "portrait_count": 11,
+      "portrait_pct": 10.2,
+      "sources": {
+        "oid": 80,
+        "inat_observation": 6,
+        "rf": 22
+      }
+    },
+    "test": {
+      "width_median": 768,
+      "height_median": 1024,
+      "aspect_median": 0.75,
+      "portrait_count": 46,
+      "portrait_pct": 57.5,
+      "sources": {
+        "inat_observation": 74,
+        "ImageNet": 4,
+        "SafetyFood": 1,
+        "GQA": 1
+      }
+    }
+  },
+  "actions": {
+    "保留": 10,
+    "修框": 8,
+    "排除": 5
+  },
+  "scale_comparison": [
+    [
+      "蜈蚣",
+      295.8,
+      51.2,
+      1.6,
+      2,
+      307.4,
+      46.7,
+      1.63,
+      0,
+      260.6,
+      33.1,
+      1.48,
+      0
+    ],
+    [
+      "蟑螂",
+      270.1,
+      39.2,
+      1.48,
+      0,
+      348.8,
+      40.2,
+      1.36,
+      0,
+      168.8,
+      14.1,
+      1.46,
+      2
+    ],
+    [
+      "鼠类",
+      207.8,
+      21.4,
+      1.44,
+      40,
+      269.2,
+      33.2,
+      1.39,
+      0,
+      139.8,
+      10.5,
+      1.53,
+      0
+    ],
+    [
+      "蛇",
+      320.0,
+      56.8,
+      1.61,
+      3,
+      307.1,
+      56.1,
+      1.58,
+      0,
+      122.8,
+      14.5,
+      1.99,
+      3
+    ]
+  ],
+  "sample_figure_files": [
+    {
+      "split": "val",
+      "class": "蜈蚣",
+      "file": "000001.jpg",
+      "area_pct": 36.8
+    },
+    {
+      "split": "val",
+      "class": "蟑螂",
+      "file": "000181.jpg",
+      "area_pct": 9.2
+    },
+    {
+      "split": "val",
+      "class": "鼠类",
+      "file": "000095.jpg",
+      "area_pct": 49.1
+    },
+    {
+      "split": "val",
+      "class": "蛇",
+      "file": "000314.jpg",
+      "area_pct": 33.1
+    },
+    {
+      "split": "test",
+      "class": "蜈蚣",
+      "file": "001239.jpg",
+      "area_pct": 34.9
+    },
+    {
+      "split": "test",
+      "class": "蟑螂",
+      "file": "001169.jpg",
+      "area_pct": 14.1
+    },
+    {
+      "split": "test",
+      "class": "鼠类",
+      "file": "001257.jpg",
+      "area_pct": 10.2
+    },
+    {
+      "split": "test",
+      "class": "蛇",
+      "file": "001236.jpg",
+      "area_pct": 13.3
+    }
+  ],
+  "groups": 1384,
+  "python": "3.10.22",
+  "pillow": "12.3.0",
+  "matplotlib": "3.10.9",
+  "missing_pairs": 0,
+  "invalid_boxes": 0,
+  "duplicate_pixels": 0,
+  "duplicate_box_rows": 0,
+  "cross_split_groups": 0,
+  "manifest_hash": "c33f1183ea0857225ae21434ea7f249aa4582552f9b2c2d2729331bf3abd9397"
+}

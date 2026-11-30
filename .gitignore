@@ -1,0 +1,22 @@
+# 排除大体积数据集、模型权重、压缩包及缓存文件
+数据集/
+正式实验-*/
+第二阶段-文献阅读与技术路线/
+*.zip
+*.tar
+*.gz
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.jpg
+*.jpeg
+*.png
+*.pdf
+*.docx
+~$*
+__pycache__/
+*.pyc
+.venv/
+outputs/baseline_training/
+outputs/val_predictions_conf025.json
