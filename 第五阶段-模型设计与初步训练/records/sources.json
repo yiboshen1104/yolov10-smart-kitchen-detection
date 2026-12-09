@@ -1,0 +1,27 @@
+{
+  "yolov10n": {
+    "csv": "第四阶段-数据清洗与基线复现\\outputs\\baseline_training\\yolov10n_m2_baseline\\results.csv",
+    "csv_sha256": "388bbfc3c3edeff153c94cb5f41b4c8385ee1eb4acc42f6d57beb2f2144a289b",
+    "pretrained_sha256": "11287ed0735678e7ba1ac2a9b3098c049155b3fde123992e724c1264bcc16b6f",
+    "peak_gib": 2.64432430267334,
+    "memory_epochs": 10,
+    "seconds": 216.139
+  },
+  "yolov8n": {
+    "csv": "第五阶段-模型设计与初步训练\\runs\\yolov8n\\results.csv",
+    "csv_sha256": "dac3e1a1f0e7c22b28e5b5025b9553ddf68dbed732ef95fe3b79810507a6cc79",
+    "pretrained_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "peak_gib": 1.907945156097412,
+    "memory_epochs": 10,
+    "seconds": 218.851
+  },
+  "yolov5nu": {
+    "csv": "第五阶段-模型设计与初步训练\\continued\\yolov5nu\\results.csv",
+    "csv_sha256": "03e947ff73fe351cf9464156fbaa91bf20c9e48ca107456c3a6f1899828f8652",
+    "pretrained_sha256": "9e9c1be448b0e1b8598975a9abcab9a0fd0e21182eb422cda7f044a0442d0937",
+    "peak_gib": 1.8196768760681152,
+    "memory_epochs": 10,
+    "seconds": 186.29840000000002
+  },
+  "manifest_sha256": "c33f1183ea0857225ae21434ea7f249aa4582552f9b2c2d2729331bf3abd9397"
+}
