@@ -7,7 +7,7 @@ import math
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import yaml
+from ultralytics.utils import YAML
 
 STAGE = Path(__file__).resolve().parent
 M2 = STAGE.parent / "第四阶段-数据清洗与基线复现" / "outputs"
@@ -30,7 +30,7 @@ def main():
     target = STAGE / "records"
     target.mkdir(exist_ok=True)
     dirs = [M2 / "baseline_training" / "yolov10n_m2_baseline", STAGE / "runs/yolov8n", STAGE / "continued/yolov5nu"]
-    configs = [yaml.safe_load((d / "args.yaml").read_text(encoding="utf-8")) for d in dirs]
+    configs = [YAML.load(d / "args.yaml") for d in dirs]
     data = []
     details = {}
     ignored = {"model", "project", "name", "exist_ok", "save_dir", "resume"}
@@ -51,11 +51,11 @@ def main():
             assert all(r[k] == ref[k] for r, ref in zip(rows, data[0]) for k in ["lr/pg0","lr/pg1","lr/pg2"])
         data.append(rows)
         measured = STAGE / "runs" / name if i == 0 else directory
-        actual_config = yaml.safe_load((measured / "args.yaml").read_text(encoding="utf-8"))
+        actual_config = YAML.load(measured / "args.yaml")
         assert all(actual_config[k] == config[k] for k in config.keys() - ignored)
         memory = [r for r in read_rows(measured / "resources.csv") if r["epoch"] <= 10]
         assert [r["epoch"] for r in memory] == list(range(1,11)) and all(r["batch"] == 16 for r in memory)
-        init_config = yaml.safe_load((STAGE / "runs" / name / "args.yaml").read_text(encoding="utf-8"))
+        init_config = YAML.load(STAGE / "runs" / name / "args.yaml")
         seconds = rows[-1]["time"]
         if i == 2:
             earlier = read_rows(STAGE / "runs" / name / "results.csv")
