@@ -29,11 +29,11 @@ def main():
     """核对非路径参数、学习率与三组实跑轮次；按各自原日志生成初训记录。"""
     target = STAGE / "records"
     target.mkdir(exist_ok=True)
-    dirs = [M2 / "baseline_training" / "yolov10n_m2_baseline", *(STAGE / "runs" / n for n in NAMES[1:])]
+    dirs = [M2 / "baseline_training" / "yolov10n_m2_baseline", STAGE / "runs/yolov8n", STAGE / "continued/yolov5nu"]
     configs = [yaml.safe_load((d / "args.yaml").read_text(encoding="utf-8")) for d in dirs]
     data = []
     details = {}
-    ignored = {"model", "project", "name", "exist_ok", "save_dir"}
+    ignored = {"model", "project", "name", "exist_ok", "save_dir", "resume"}
     manifest = Path(configs[0]["data"]).parent / "样本清单.csv"
     if not digest(manifest).startswith("c33f1183ea085722"):
         raise ValueError("数据清单与 M2 定稿不同")
@@ -50,12 +50,21 @@ def main():
         if i:
             assert all(r[k] == ref[k] for r, ref in zip(rows, data[0]) for k in ["lr/pg0","lr/pg1","lr/pg2"])
         data.append(rows)
-        memory = read_rows(STAGE / "runs" / name / "resources.csv")
-        assert len(memory) == (1 if i == 0 else 10) and all(r["batch"] == 16 for r in memory)
+        measured = STAGE / "runs" / name if i == 0 else directory
+        actual_config = yaml.safe_load((measured / "args.yaml").read_text(encoding="utf-8"))
+        assert all(actual_config[k] == config[k] for k in config.keys() - ignored)
+        memory = [r for r in read_rows(measured / "resources.csv") if r["epoch"] <= 10]
+        assert [r["epoch"] for r in memory] == list(range(1,11)) and all(r["batch"] == 16 for r in memory)
+        init_config = yaml.safe_load((STAGE / "runs" / name / "args.yaml").read_text(encoding="utf-8"))
+        seconds = rows[-1]["time"]
+        if i == 2:
+            earlier = read_rows(STAGE / "runs" / name / "results.csv")
+            assert earlier == rows[:2]
+            seconds += earlier[-1]["time"]
         assert (directory / "weights" / "best.pt").is_file()
         details[name] = {"csv": str(source.relative_to(STAGE.parent)), "csv_sha256": digest(source),
-                         "pretrained_sha256": digest(Path(config["model"])), "peak_gib": max(r["peak_allocated_GiB"] for r in memory),
-                         "memory_epochs": len(memory), "seconds": rows[-1]["time"]}
+                         "pretrained_sha256": digest(Path(init_config["model"])), "peak_gib": max(r["peak_allocated_GiB"] for r in memory),
+                         "memory_epochs": len(memory), "seconds": seconds}
     details["manifest_sha256"] = digest(manifest)
     (target / "sources.json").write_text(json.dumps(details, indent=2, ensure_ascii=False), encoding="utf-8")
     with (target / "epochs.csv").open("w", encoding="utf-8-sig", newline="") as f:
