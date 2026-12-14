@@ -282,7 +282,7 @@ def build_m6_report() -> None:
 
     b.h2("2.1 图表清单与数据来源")
     b.para(
-        "本项目 M1 至 M5 共沉淀 19 张过程与结果图表，本周筛选出最具代表性的 8 张核心结果图与 1 张技术路线图纳入 M6 主体展示，并在不重跑训练的前提下，读取 M5 已保存的 kitchen/yolov10n/predictions.json 与 kitchen/scale075/predictions.json，新增编写 第八阶段-可视化与英文写作/figures_m6.py 生成 1 张厨房优化前后同图检测框对比图（图 2-7）。各图数据来源、对应阶段及输出路径见表 2-1，全项目完整图表清单见附录 A。"
+        "从第二阶段文献与技术路线至 M5，本项目共整理出 19 张过程与结果图表，本周筛选出最具代表性的 8 张核心结果图与 1 张技术路线图纳入 M6 主体展示，并在不重跑训练的前提下，读取 M5 已保存的 kitchen/yolov10n/predictions.json 与 kitchen/scale075/predictions.json，新增编写 第八阶段-可视化与英文写作/figures_m6.py 生成 1 张厨房优化前后同图检测框对比图（图 2-7）。各图数据来源、对应阶段及输出路径见表 2-1，全项目完整图表清单见附录 A。"
     )
     b.tab(
         "表2-1　M6 精选核心图表清单、数据来源与生成路径",
@@ -328,7 +328,7 @@ def build_m6_report() -> None:
 
     b.h2("2.5 图表解释与结论")
     b.para(
-        "图 2-1 与图 2-2 反映出训练域与测试域的直接落差：通用训练集以近景特写为主，四类面积占比中位数介于 21.4% 至 56.8%，鼠类 640 短边中位数为 207.8 像素；厨房实拍测试集因拍摄距离远、地面与橱柜背景占比大，四类面积占比中位数降至 10.5% 至 33.1%，鼠类 640 短边中位数仅 139.8 像素。通用验证集整体尺度并未缩小（鼠类短边中位数 269.2 像素），其难点主要集中在多鼠遮挡与 3 个占图不足 5% 的极小目标。这一尺度统计直接决定了 M5 的优化方向。"
+        "图 2-1 与图 2-2 反映出训练域与测试域的直接落差：通用训练集以近景特写为主，四类面积占比中位数介于 21.4% 至 56.8%，鼠类 640 短边中位数为 207.8 像素；厨房实拍测试集因拍摄距离远、地面与橱柜背景占比大，四类面积占比中位数降至 10.5% 至 33.1%，鼠类 640 短边中位数仅 139.8 像素。通用验证集整体尺度并未缩小（鼠类短边中位数 269.2 像素），其难点主要集中在多鼠遮挡与 3 个占图不足 5% 的极小目标。M5 的优化方案即基于上述尺度差异设计。"
     )
     b.para(
         "图 2-3 与图 2-4 表明，原版三模型在通用验证集上的排序在 mAP@0.5 与 mAP@0.5:0.95 两种口径下一致，均为 YOLOv8n > YOLOv5nu > YOLOv10n。YOLOv10n 与 YOLOv8n 的主要差距在鼠类（28.21% 对 41.89%），其余三类接近。通过阈值扫描，YOLOv10n 在 0.30 处误报由 17 降至 14 且命中不变（F1 84.82%），YOLOv8n 在 0.30 处 F1 达 87.18%，YOLOv5nu 在 0.40 处误报由 27 降至 16（F1 85.59%）。"
@@ -337,7 +337,7 @@ def build_m6_report() -> None:
         "图 2-5 与图 2-6 给出单因素优化与跨场景终测的定量结论。提高输入分辨率至 768 未带来收益，验证集 mAP@0.5:0.95 降至 54.06%；扩大训练随机缩放至 0.75 后，通用验证集升至 59.08%（+4.66 个百分点），且在 80 张厨房实拍测试集上同步由 42.66% 升至 47.70%（+5.04 个百分点），高于 YOLOv8n 的 44.78% 与 YOLOv5nu 的 42.31%；同组厨房 mAP@0.5 由 68.00% 升至 78.14%，锁定阈值微平均 F1 为 75.00%（YOLOv8n 为 74.68%，YOLOv5nu 为 72.85%）。初步观察，更宽的训练随机缩放范围使模型在训练期接触了更多小尺度目标，从而缓解了通用特写到厨房远景的尺度落差。"
     )
     b.para(
-        "从图 2-7 的单图检测框看：001296.jpg 中柜内角落的鼠原版完全漏检，优化版以 0.41 置信度命中（IoU=0.858）；001295.jpg 中水槽内的鼠原版误判为蟑螂（0.67），优化版纠正为鼠（0.57，IoU=0.921）；001276.jpg 中橱柜底部的蛇原版产生两段重叠蛇框并把木地板出风口误报为蜈蚣（0.52），优化版输出单一完整蛇框（0.65，IoU=0.909）且误报清零。图 2-8 同时揭示剩余边界：001294.jpg 暗角小鼠（面积 3.83%）虽有定位合格的候选框（IoU=0.598），但得分仅 0.126 低于锁定阈值；001191.jpg 弯曲细蛇仅框住下半段躯干（IoU=0.421 / 0.324）；001269.jpg 阴影细蛇漏检并将木纹墙角误报为蟑螂（0.562）。"
+        "从图 2-7 的单图检测框看：001296.jpg 中柜内角落的鼠原版完全漏检，优化版以 0.41 置信度命中（IoU=0.858）；001295.jpg 中水槽内的鼠原版误判为蟑螂（0.67），优化版纠正为鼠（0.57，IoU=0.921）；001276.jpg 中橱柜底部的蛇原版产生两段重叠蛇框并把木地板出风口误报为蜈蚣（0.52），优化版输出单一完整蛇框（0.65，IoU=0.909）且误报清零。图 2-8 列出剩余典型错例：001294.jpg 暗角小鼠（面积 3.83%）虽有定位合格的候选框（IoU=0.598），但得分仅 0.126 低于锁定阈值；001191.jpg 弯曲细蛇仅框住下半段躯干（IoU=0.421 / 0.324）；001269.jpg 阴影细蛇漏检并将木纹墙角误报为蟑螂（0.562）。"
     )
 
     # ==================== 第 3 章（另起页，直接接英文摘要，零空页） ====================
@@ -394,11 +394,19 @@ def build_m6_report() -> None:
         font_size=8.5,
         center_cols=set(range(10)),
     )
+    b.para(
+        "Note: P, R, mAP50, and mAP50-95 are validator macro-averaged outputs (conf >= 0.001), whereas t / F1 (%) reports micro-averaged F1 across all four classes at the selected threshold t (IoU >= 0.50).",
+        size=9.5,
+        indent=False,
+        align=W.LEFT,
+        line_spacing=1.15,
+        space_after=4,
+    )
     b.en_para(
         "As summarized in Table 3-1 and illustrated in Fig. 2-3, YOLOv8n ranks first on both mAP@0.5 (90.39%) and mAP@0.5:0.95 (57.68%), followed by YOLOv5nu (87.08% and 55.60%) and YOLOv10n (84.92% and 54.43%). Notably, the 3.25-percentage-point gap in overall mAP@0.5:0.95 between YOLOv10n and YOLOv8n is dominated by the mouse class: YOLOv10n obtains 28.21% AP@0.5:0.95 on mice versus 41.89% for YOLOv8n, while their scores on centipede (65.34% vs. 65.61%), cockroach (55.50% vs. 53.85%), and snake (68.65% vs. 69.35%) are close. In addition, the same epoch-73 YOLOv10n weights score 58.42% under the compatible NMS validation path versus 54.43% under the native one-to-one branch, showing a 3.99-percentage-point difference between the two validation paths."
     )
     b.en_para(
-        "Regarding inference speed at batch size 1 on RTX 3070 Ti (Table 3-1), YOLOv10n cuts post-processing latency to 0.358 ms per image compared with 0.958 ms for YOLOv8n and 0.964 ms for YOLOv5nu, consistent with the NMS-free design reported in [2]. However, its forward pass takes slightly longer, resulting in a total single-image latency of 7.479 ms versus 7.085 ms for YOLOv8n. Confidence threshold scanning across eight levels from 0.10 to 0.50 (Fig. 2-4) shows that raising the threshold from 0.25 to 0.30 reduces false positives from 17 to 14 for YOLOv10n (micro-F1 84.82%) and from 21 to 17 for YOLOv8n (87.18%) without losing true positives, while YOLOv5nu peaks at 0.40 (85.59%, false positives down from 27 to 16). Qualitative inspection on multi-mouse image 000511.jpg further shows that YOLOv10n, YOLOv8n, and YOLOv5nu match 0, 1, and 3 of the 4 tightly clustered mice at threshold 0.25, confirming that mouse localization and small-target recall are the primary bottlenecks to address in subsequent YOLOv10n optimization."
+        "Regarding inference speed at batch size 1 on RTX 3070 Ti (Table 3-1), YOLOv10n cuts post-processing latency to 0.358 ms per image compared with 0.958 ms for YOLOv8n and 0.964 ms for YOLOv5nu, consistent with the NMS-free design reported in [2]. However, its forward pass takes slightly longer, resulting in a total single-image latency of 7.479 ms versus 7.085 ms for YOLOv8n. Confidence threshold scanning across eight levels from 0.10 to 0.50 (Fig. 2-4) shows that raising the threshold from 0.25 to 0.30 reduces false positives from 17 to 14 for YOLOv10n (micro-F1 84.82%) and from 21 to 17 for YOLOv8n (87.18%) without losing true positives, while YOLOv5nu peaks at 0.40 (85.59%, false positives down from 27 to 16). Qualitative inspection on multi-mouse image 000511.jpg further shows that YOLOv10n, YOLOv8n, and YOLOv5nu match 0, 1, and 3 of the 4 tightly clustered mice at threshold 0.25; together with the mouse AP gap above, these results suggest that mouse localization and small-target recall are the main issues to address in subsequent YOLOv10n optimization."
     )
 
     b.para("对应中文对照（第五章 5.2 节）", size=11.5, bold=True, indent=False, keep=True, space_before=6, space_after=3)
@@ -409,7 +417,7 @@ def build_m6_report() -> None:
         "由表 3-1 与图 2-3 可见，YOLOv8n 在 mAP@0.5（90.39%）与 mAP@0.5:0.95（57.68%）上均居首位，YOLOv5nu（87.08% / 55.60%）次之，YOLOv10n（84.92% / 54.43%）最低。YOLOv10n 与 YOLOv8n 在总指标上 3.25 个百分点的差距主要由鼠类造成：二者鼠类 AP@0.5:0.95 分别为 28.21% 与 41.89%，而在蜈蚣（65.34% 对 65.61%）、蟑螂（55.50% 对 53.85%）和蛇（68.65% 对 69.35%）上表现接近。此外，同一份第 73 轮 YOLOv10n 权重在兼容 NMS 验证路径下为 58.42%，切换至原生一对一分支后为 54.43%，两种验证路径下实测相差 3.99 个百分点。"
     )
     b.para(
-        "在 RTX 3070 Ti 上 batch=1 测速显示，YOLOv10n 将单图后处理时间降至 0.358 ms，低于 YOLOv8n 的 0.958 ms 与 YOLOv5nu 的 0.964 ms，与文献[2]所述免 NMS 特性一致；但因前向耗时略长，单图总时延为 7.479 ms，略高于 YOLOv8n 的 7.085 ms。在 0.10 至 0.50 共 8 档阈值扫描中（图 2-4），将阈值由 0.25 调至 0.30 可使 YOLOv10n 误报由 17 减至 14（微平均 F1 84.82%）、YOLOv8n 误报由 21 减至 17（87.18%）且不损失命中数，YOLOv5nu 在 0.40 处达到峰值（85.59%，误报由 27 减至 16）。在多鼠遮挡图 000511.jpg 上，三组模型在 0.25 阈值下对 4 只紧挨鼠依次命中 0、1、3 只，说明鼠类定位与小目标召回是后续 YOLOv10n 优化的首要针对点。"
+        "在 RTX 3070 Ti 上 batch=1 测速显示，YOLOv10n 将单图后处理时间降至 0.358 ms，低于 YOLOv8n 的 0.958 ms 与 YOLOv5nu 的 0.964 ms，与文献[2]所述免 NMS 特性一致；但因前向耗时略长，单图总时延为 7.479 ms，略高于 YOLOv8n 的 7.085 ms。在 0.10 至 0.50 共 8 档阈值扫描中（图 2-4），将阈值由 0.25 调至 0.30 可使 YOLOv10n 误报由 17 减至 14（微平均 F1 84.82%）、YOLOv8n 误报由 21 减至 17（87.18%）且不损失命中数，YOLOv5nu 在 0.40 处达到峰值（85.59%，误报由 27 减至 16）。在多鼠遮挡图 000511.jpg 上，三组模型在 0.25 阈值下对 4 只紧挨鼠依次命中 0、1、3 只；结合前文鼠类分项 AP 差距，说明鼠类定位与小目标召回是后续 YOLOv10n 优化的重点。"
     )
 
     # ---- 3.3 英文文献引用核对 ----
