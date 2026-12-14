@@ -54,7 +54,7 @@ def set_cell_props(cell, fill_hex: str | None = None, v_align: str = "center") -
     va.set(qn("w:val"), v_align)
     tc_pr.append(va)
     mar = O("w:tcMar")
-    for side, val in [("top", "36"), ("bottom", "36"), ("left", "68"), ("right", "68")]:
+    for side, val in [("top", "30"), ("bottom", "30"), ("left", "68"), ("right", "68")]:
         node = O(f"w:{side}")
         node.set(qn("w:w"), val)
         node.set(qn("w:type"), "dxa")
