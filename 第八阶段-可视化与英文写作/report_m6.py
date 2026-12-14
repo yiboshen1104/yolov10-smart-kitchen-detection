@@ -282,7 +282,7 @@ def build_m6_report() -> None:
 
     b.h2("2.1 图表清单与数据来源")
     b.para(
-        "从第二阶段文献与技术路线至 M5，本项目共整理出 19 张过程与结果图表，本周选取 8 张实验结果图与 1 张技术路线图纳入 M6 主体展示，并读取 M5 已保存的 kitchen/yolov10n/predictions.json 与 kitchen/scale075/predictions.json，编写 第八阶段-可视化与英文写作/figures_m6.py 生成 1 张厨房优化前后同图检测框对比图（图 2-7）。各图数据来源、对应阶段及输出路径见表 2-1，全项目完整图表清单见附录 A。"
+        "从第二阶段文献与技术路线至 M5，本项目共整理出 19 张过程与结果图表。本阶段复用前期 8 张图表（7 张实验结果图与 1 张技术路线图），并读取 M5 已保存的 kitchen/yolov10n/predictions.json 与 kitchen/scale075/predictions.json，编写 第八阶段-可视化与英文写作/figures_m6.py 新增 1 张优化前后检测框对比图（图 2-7），正文共展示 9 张图表。各图数据来源、对应阶段及输出路径见表 2-1，全项目完整图表清单见附录 A。"
     )
     b.tab(
         "表2-1　M6 精选核心图表清单、数据来源与生成路径",
@@ -353,7 +353,7 @@ def build_m6_report() -> None:
         "Three lightweight models—YOLOv10n (end-to-end one-to-one head without NMS), YOLOv8n, and YOLOv5nu—are trained for 100 epochs under identical data splits, preprocessing, and hyperparameters on a single RTX 3070 Ti GPU. On the general validation set under native inference modes, YOLOv8n achieves the highest baseline mAP@0.5:0.95 of 57.68%, followed by YOLOv5nu (55.60%) and YOLOv10n (54.43%). Although YOLOv10n uses the fewest fused parameters (2.281 M) and the shortest post-processing time (0.358 ms per image), its mouse AP@0.5:0.95 (28.21%) lags behind YOLOv8n (41.89%)."
     )
     b.en_para(
-        "To address the scale difference between general training close-ups and test images captured in real kitchens, two single-factor modifications are evaluated on YOLOv10n. Increasing the input resolution from 640x640 to 768x768 raises mouse AP by 4.65 percentage points, but lowers overall validation mAP@0.5:0.95 to 54.06% (-0.37 percentage points) and increases memory usage to 3.66 GiB. In contrast, widening the random scale augmentation factor from 0.50 to 0.75 at an input resolution of 640x640 improves validation mAP@0.5:0.95 to 59.08% (+4.66 percentage points), with mouse AP rising from 28.21% to 42.34%. In the one-time evaluation on the 80 kitchen test images with locked thresholds, the scale-augmented YOLOv10n reaches 47.70% mAP@0.5:0.95 (+5.04 percentage points over baseline YOLOv10n), outperforming YOLOv8n (44.78%) and YOLOv5nu (42.31%). Its kitchen mAP@0.5 reaches 78.14% (+10.14 percentage points), and its micro-F1 reaches 75.00% versus 74.68% for YOLOv8n and 72.85% for YOLOv5nu. Error inspection on kitchen test cases shows that remaining failures concentrate on low-confidence detections of tiny mice in dark corners, partial bounding boxes on elongated curved snakes, and background textures mistaken for cockroaches."
+        "To address the scale difference between general training close-ups and test images captured in real kitchens, two single-factor modifications are evaluated on YOLOv10n. Increasing the input resolution from 640x640 to 768x768 raises mouse AP by 4.65 percentage points, but lowers overall validation mAP@0.5:0.95 to 54.06% (-0.37 percentage points) and increases memory usage to 3.66 GiB. In contrast, widening the random scale augmentation factor from 0.50 to 0.75 at an input resolution of 640x640 improves validation mAP@0.5:0.95 to 59.08% (+4.66 percentage points), with mouse AP rising from 28.21% to 42.34%. In the one-time evaluation on the 80 kitchen test images with locked thresholds, the scale-augmented YOLOv10n reaches 47.70% mAP@0.5:0.95 (+5.04 percentage points over baseline YOLOv10n), outperforming YOLOv8n (44.78%) and YOLOv5nu (42.31%). Its kitchen mAP@0.5 reaches 78.14% (+10.14 percentage points), and its micro-F1 reaches 75.00% versus 74.68% for YOLOv8n and 72.85% for YOLOv5nu. Typical errors on the kitchen test set include low-confidence detections of tiny mice in dark corners, partial bounding boxes on elongated curved snakes, and background textures mistaken for cockroaches."
     )
     b.en_para(
         "Keywords: Smart kitchen object detection; YOLOv10; End-to-end detection; Cross-scene evaluation; Scale augmentation; Failure case analysis",
@@ -368,7 +368,7 @@ def build_m6_report() -> None:
         "在单张 RTX 3070 Ti 显卡及统一的数据划分、预处理与超参数条件下，对 YOLOv10n（免 NMS 端到端一对一检测头）、YOLOv8n 与 YOLOv5nu 分别完成 100 轮训练。在通用验证集原生推理口径下，基线 YOLOv8n 的 mAP@0.5:0.95 最高，为 57.68%，YOLOv5nu 为 55.60%，YOLOv10n 为 54.43%。YOLOv10n 推理融合参数量最少（2.281 M）且单图后处理最短（0.358 ms），但鼠类 AP@0.5:0.95（28.21%）明显落后于 YOLOv8n（41.89%）。"
     )
     b.para(
-        "针对通用训练特写图与厨房实拍远景之间的尺度落差，在 YOLOv10n 上开展两组单因素对照实验。将输入尺寸由 640 增至 768 后，验证集 mAP@0.5:0.95 降至 54.06%（下降 0.37 个百分点），显存升至 3.66 GiB；保持 640 输入并将训练随机缩放幅度由 0.50 扩至 0.75 后，验证集 mAP@0.5:0.95 升至 59.08%（提高 4.66 个百分点），鼠类 AP 由 28.21% 升至 42.34%。在 80 张厨房实拍测试集锁定阈值终测中，尺度增强版 YOLOv10n 的 mAP@0.5:0.95 达到 47.70%（较原版提高 5.04 个百分点，高于 YOLOv8n 的 44.78% 与 YOLOv5nu 的 42.31%），mAP@0.5 达到 78.14%（提高 10.14 个百分点），微平均 F1 为 75.00%（YOLOv8n 为 74.68%，YOLOv5nu 为 72.85%）。厨房错例核查显示，剩余失分主要集中在暗角极小鼠低分漏检、细长弯曲蛇身局部框偏以及背景纹理误报为蟑螂。"
+        "针对通用训练特写图与厨房实拍远景之间的尺度落差，在 YOLOv10n 上开展两组单因素对照实验。将输入尺寸由 640 增至 768 后，验证集 mAP@0.5:0.95 降至 54.06%（下降 0.37 个百分点），显存升至 3.66 GiB；保持 640 输入并将训练随机缩放幅度由 0.50 扩至 0.75 后，验证集 mAP@0.5:0.95 升至 59.08%（提高 4.66 个百分点），鼠类 AP 由 28.21% 升至 42.34%。在 80 张厨房实拍测试集锁定阈值终测中，尺度增强版 YOLOv10n 的 mAP@0.5:0.95 达到 47.70%（较原版提高 5.04 个百分点，高于 YOLOv8n 的 44.78% 与 YOLOv5nu 的 42.31%），mAP@0.5 达到 78.14%（提高 10.14 个百分点），微平均 F1 为 75.00%（YOLOv8n 为 74.68%，YOLOv5nu 为 72.85%）。厨房测试集中的典型错误包括暗角极小鼠低分漏检、细长弯曲蛇身局部框偏以及背景纹理误报为蟑螂。"
     )
     b.para("关键词：智能厨房目标检测；YOLOv10；端到端检测；跨场景评估；尺度增强；失败案例分析", indent=False)
 
@@ -488,7 +488,7 @@ def build_m6_report() -> None:
 
     b.h2("4.3 不同题目的正文结构适配说明")
     b.para(
-        "本题属于 A 类计算机视觉目标检测任务，与传统表格机器学习任务存在两点结构差异：其一，图像检测不涉及手工构造数值特征，因此将“特征工程”具体适配为第 3 章的“数据清洗与数据增强”，重点阐述 Letterbox 缩放、Mosaic 拼接、随机缩放与关闭类别重映射（cls_remap=False）的工程依据；其二，由于本项目设置独立封存的厨房实拍测试集，且 M4 三模型对照与 M5 单因素优化的目的和评价内容不同，因此将“实验结果与分析”拆分为第 5 章（通用验证集公平对比）与第 6 章（单因素消融与跨场景终测），并将视觉检测框对比与错例剖析单列为第 7 章。表 4-3 列出总报告各章与图 4-1 技术路线图各里程碑的对应关系。"
+        "本题属于 A 类计算机视觉目标检测任务，与传统表格机器学习任务存在两点结构差异：其一，本项目采用 YOLO 系列模型自动提取图像特征，数据处理主要包括数据清洗、图像预处理与数据增强，因此将“特征工程”具体适配为第 3 章的“数据清洗与数据增强”，重点阐述 Letterbox 缩放、Mosaic 拼接、随机缩放与关闭类别重映射（cls_remap=False）的工程依据；其二，由于本项目设置独立封存的厨房实拍测试集，且 M4 三模型对照与 M5 单因素优化的目的和评价内容不同，因此将“实验结果与分析”拆分为第 5 章（通用验证集公平对比）与第 6 章（单因素消融与跨场景终测），并将视觉检测框对比与错例剖析单列为第 7 章。表 4-3 列出总报告各章与图 4-1 技术路线图各里程碑的对应关系。"
     )
     b.tab(
         "表4-3　总报告正文目录与技术路线图（M1—M7）对应关系",
