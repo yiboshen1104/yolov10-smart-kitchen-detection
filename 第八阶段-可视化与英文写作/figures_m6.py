@@ -186,14 +186,14 @@ def plot_kitchen_before_after(out_path: Path) -> None:
 
 
 def extract_stage2_diagrams(out_dir: Path) -> list[Path]:
-    """从第二阶段双图备份 docx 中提取原图以便 M6 复用。
+    """从第二阶段双图完成版定稿 docx 中提取原图以便 M6 复用。
 
     参数:
         out_dir: 提取后的输出目录。
     返回:
         提取出的图像路径列表。
     """
-    src_docx = S2 / "双图终审前备份_20261127_145634.docx"
+    src_docx = S2 / "双图完成版" / "人工智能2411-241003660702-沈亦博-文献与技术路线.docx"
     saved = []
     if not src_docx.exists():
         return saved
