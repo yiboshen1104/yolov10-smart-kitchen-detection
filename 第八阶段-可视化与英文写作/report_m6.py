@@ -258,7 +258,7 @@ def build_m6_report() -> None:
         "本周为第 15 周（里程碑 M6），不再开展新的模型训练或参数调整，全部沿用 M1 至 M5 已锁定的数据集划分、权重文件、验证指标与厨房终测结果。本周工作包含三项：筛选并统一整理全项目可视化图表，补充优化前后厨房同图检测框对比图；撰写中英文摘要与一节英文章节（附中文对照）并核对英文文献引用；按最终总报告模板完成目录设计、规范性检查、学习体会初稿以及日志和代码记录核对。"
     )
     b.para(
-        "本阶段提交物为《人工智能2411-241003660702-沈亦博-M6-可视化与英文写作.docx》，配套脚本 figures_m6.py 与 report_m6.py 已提交至本地 Git 仓库，新生成图表归档于本地 figures 目录并可由脚本复现，作为第 16 周总报告定稿与答辩 PPT 制作的直接底稿。"
+        "本阶段提交物为《人工智能2411-241003660702-沈亦博-M6-可视化与英文写作.docx》，配套脚本 figures_m6.py 与 report_m6.py 已提交至本地 Git 仓库，新生成图表归档于本地 figures 目录并可由脚本复现，供第 16 周整理总报告和制作答辩 PPT 使用。"
     )
 
     b.h2("1.2 M5优化与失败归因结论回顾")
@@ -266,10 +266,10 @@ def build_m6_report() -> None:
         "M4 在 108 张通用验证图（115 个目标框）的原生推理口径下完成三模型 100 轮对照：YOLOv8n 的 mAP@0.5:0.95 最高，为 57.68%（mAP@0.5 为 90.39%）；YOLOv5nu 次之，为 55.60%（mAP@0.5 为 87.08%）；主线模型 YOLOv10n 最低，为 54.43%（mAP@0.5 为 84.92%），但推理融合参数量仅 2.281 M、单图后处理耗时仅 0.358 毫秒，均为三组最低。原版 YOLOv10n 的失分集中在鼠类（AP@0.5:0.95 为 28.21%，比 YOLOv8n 低 13.69 个百分点），将置信度阈值由 0.25 调至 0.30 后误报由 17 个减至 14 个，鼠类仍有 11 个漏检。"
     )
     b.para(
-        "M5 针对尺度变化与小目标漏检，在 YOLOv10n 上开展两组单因素对照：将输入尺寸提高至 768 后，通用验证集 mAP@0.5:0.95 降至 54.06%（-0.37 个百分点），显存升至 3.66 GiB，被淘汰；保持 640 输入并将随机缩放幅度由 0.50 扩大至 0.75 后，通用验证集 mAP@0.5:0.95 升至 59.08%（+4.66 个百分点），鼠类 AP 由 28.21% 升至 42.34%（+14.13 个百分点），蛇类 AP 由 68.65% 升至 74.07%。"
+        "M5 针对尺度变化与小目标漏检，在 YOLOv10n 上开展两组单因素对照：将输入尺寸提高至 768 后，鼠类 AP 提高 4.65 个百分点，但其余三类下降，整体 mAP@0.5:0.95 降至 54.06%（-0.37 个百分点），峰值显存增至 3.66 GiB，因此未采用该配置；保持 640 输入并将随机缩放幅度由 0.50 扩大至 0.75 后，通用验证集 mAP@0.5:0.95 升至 59.08%（+4.66 个百分点），鼠类 AP 由 28.21% 升至 42.34%（+14.13 个百分点），蛇类 AP 由 68.65% 升至 74.07%。"
     )
     b.para(
-        "配置与阈值写入 locked.json 后，对封存的 80 张厨房实拍测试图（81 个目标框）执行一次性终测。优化版 YOLOv10n（scale=0.75，t=0.30）取得 mAP@0.5:0.95 = 47.70%（较原版 42.66% 提高 5.04 个百分点）、mAP@0.5 = 78.14%（+10.14 个百分点）、微平均 F1 = 75.00%（57 命中 / 14 误报 / 24 漏检），在四组方案中总指标最高，其中鼠类命中由 8/20 升至 13/20。遗留问题主要集中在三类情形：暗角极小目标低分漏检（如 001294.jpg，鼠框面积占 3.83%，预测 IoU 为 0.598 但置信度仅 0.126）、细长弯曲蛇身局部框偏（如 001191.jpg，只框住下半段躯干）以及多鼠密集遮挡画面（如验证集 000511.jpg）与墙角木纹背景误报（如 001269.jpg）。"
+        "配置与阈值写入 locked.json 后，对封存的 80 张厨房实拍测试图（81 个目标框）执行一次性终测。优化版 YOLOv10n（scale=0.75，t=0.30）取得 mAP@0.5:0.95 = 47.70%（较原版 42.66% 提高 5.04 个百分点）、mAP@0.5 = 78.14%（+10.14 个百分点）、微平均 F1 = 75.00%（57 命中 / 14 误报 / 24 漏检），在四组方案中总指标最高，其中鼠类命中由 8/20 升至 13/20。遗留问题集中在厨房测试集的三类典型错例（暗角小目标低分漏检如 001294.jpg，鼠框占图 3.83%、预测 IoU 为 0.598 但置信度仅 0.126；细长弯曲蛇身局部框偏如 001191.jpg；墙角木纹背景误报如 001269.jpg）以及通用验证集中的多鼠密集遮挡（如 000511.jpg）。"
     )
 
     b.h2("1.3 本周图表、英文写作与报告整合的总体要求")
@@ -282,7 +282,7 @@ def build_m6_report() -> None:
 
     b.h2("2.1 图表清单与数据来源")
     b.para(
-        "从第二阶段文献与技术路线至 M5，本项目共整理出 19 张过程与结果图表，本周筛选出最具代表性的 8 张核心结果图与 1 张技术路线图纳入 M6 主体展示，并在不重跑训练的前提下，读取 M5 已保存的 kitchen/yolov10n/predictions.json 与 kitchen/scale075/predictions.json，新增编写 第八阶段-可视化与英文写作/figures_m6.py 生成 1 张厨房优化前后同图检测框对比图（图 2-7）。各图数据来源、对应阶段及输出路径见表 2-1，全项目完整图表清单见附录 A。"
+        "从第二阶段文献与技术路线至 M5，本项目共整理出 19 张过程与结果图表，本周选取 8 张实验结果图与 1 张技术路线图纳入 M6 主体展示，并读取 M5 已保存的 kitchen/yolov10n/predictions.json 与 kitchen/scale075/predictions.json，编写 第八阶段-可视化与英文写作/figures_m6.py 生成 1 张厨房优化前后同图检测框对比图（图 2-7）。各图数据来源、对应阶段及输出路径见表 2-1，全项目完整图表清单见附录 A。"
     )
     b.tab(
         "表2-1　M6 精选核心图表清单、数据来源与生成路径",
@@ -321,23 +321,23 @@ def build_m6_report() -> None:
 
     b.h2("2.4 任务相关结果可视化")
     b.para(
-        "为直观呈现随机缩放幅度由 0.50 调至 0.75 后在厨房实拍画面上的定位与纠偏效果，图 2-7 选取 001296.jpg、001295.jpg 和 001276.jpg 三张测试图，在同一阈值（0.30）下将原版与优化版 YOLOv10n 的端到端预测框上下对照。图 2-8 保留优化版模型在厨房测试集上的三例典型失败样本，标注真值绿框与过阈值橙框。"
+        "为比较随机缩放幅度由 0.50 调至 0.75 前后的厨房实拍检测结果，图 2-7 选取 001296.jpg、001295.jpg 和 001276.jpg 三张测试图，在同一阈值（0.30）下将原版与优化版 YOLOv10n 的端到端预测框上下对照。图 2-8 保留优化版模型在厨房测试集上的三例典型失败样本，标注真值绿框与过阈值橙框。"
     )
     b.fig(FIG_M6 / "kitchen_before_after.png", "图2-7　原版（上排）与优化版 YOLOv10n（下排）在三张厨房实拍图上的检测框对比", width_cm=15.2)
     b.fig(S7 / "cases.png", "图2-8　优化版 YOLOv10n 厨房实拍典型失败案例诊断图（低分漏检、局部框偏与墙角误报）", width_cm=15.0)
 
     b.h2("2.5 图表解释与结论")
     b.para(
-        "图 2-1 与图 2-2 反映出训练域与测试域的直接落差：通用训练集以近景特写为主，四类面积占比中位数介于 21.4% 至 56.8%，鼠类 640 短边中位数为 207.8 像素；厨房实拍测试集因拍摄距离远、地面与橱柜背景占比大，四类面积占比中位数降至 10.5% 至 33.1%，鼠类 640 短边中位数仅 139.8 像素。通用验证集整体尺度并未缩小（鼠类短边中位数 269.2 像素），其难点主要集中在多鼠遮挡与 3 个占图不足 5% 的极小目标。M5 的优化方案即基于上述尺度差异设计。"
+        "图 2-1 与图 2-2 显示，训练集与厨房测试集中的目标尺寸存在明显差异：通用训练集以近景特写为主，四类面积占比中位数介于 21.4% 至 56.8%，鼠类 640 短边中位数为 207.8 像素；厨房实拍测试集因拍摄距离远、地面与橱柜背景占比大，四类面积占比中位数降至 10.5% 至 33.1%，鼠类 640 短边中位数仅 139.8 像素。通用验证集整体尺度并未缩小（鼠类短边中位数 269.2 像素），其难点主要集中在多鼠遮挡与 3 个占图不足 5% 的极小目标。M5 的优化方案即基于上述尺度差异设计。"
     )
     b.para(
         "图 2-3 与图 2-4 表明，原版三模型在通用验证集上的排序在 mAP@0.5 与 mAP@0.5:0.95 两种口径下一致，均为 YOLOv8n > YOLOv5nu > YOLOv10n。YOLOv10n 与 YOLOv8n 的主要差距在鼠类（28.21% 对 41.89%），其余三类接近。通过阈值扫描，YOLOv10n 在 0.30 处误报由 17 降至 14 且命中不变（F1 84.82%），YOLOv8n 在 0.30 处 F1 达 87.18%，YOLOv5nu 在 0.40 处误报由 27 降至 16（F1 85.59%）。"
     )
     b.para(
-        "图 2-5 与图 2-6 给出单因素优化与跨场景终测的定量结论。提高输入分辨率至 768 未带来收益，验证集 mAP@0.5:0.95 降至 54.06%；扩大训练随机缩放至 0.75 后，通用验证集升至 59.08%（+4.66 个百分点），且在 80 张厨房实拍测试集上同步由 42.66% 升至 47.70%（+5.04 个百分点），高于 YOLOv8n 的 44.78% 与 YOLOv5nu 的 42.31%；同组厨房 mAP@0.5 由 68.00% 升至 78.14%，锁定阈值微平均 F1 为 75.00%（YOLOv8n 为 74.68%，YOLOv5nu 为 72.85%）。初步观察，更宽的训练随机缩放范围使模型在训练期接触了更多小尺度目标，从而缓解了通用特写到厨房远景的尺度落差。"
+        "图 2-5 和图 2-6 分别展示通用验证集单因素对照和厨房测试集的实验结果。将输入分辨率提高至 768 后，鼠类 AP 提高 4.65 个百分点，但其余三类下降，整体 mAP@0.5:0.95 降至 54.06%（-0.37 个百分点）；扩大训练随机缩放至 0.75 后，通用验证集升至 59.08%（+4.66 个百分点），且在 80 张厨房实拍测试集上同步由 42.66% 升至 47.70%（+5.04 个百分点），高于 YOLOv8n 的 44.78% 与 YOLOv5nu 的 42.31%；同组厨房 mAP@0.5 由 68.00% 升至 78.14%，锁定阈值微平均 F1 为 75.00%（YOLOv8n 为 74.68%，YOLOv5nu 为 72.85%）。初步观察，更宽的训练随机缩放范围使模型在训练期接触了更多小尺度目标，从而缓解了通用特写到厨房远景的尺度落差。"
     )
     b.para(
-        "从图 2-7 的单图检测框看：001296.jpg 中柜内角落的鼠原版完全漏检，优化版以 0.41 置信度命中（IoU=0.858）；001295.jpg 中水槽内的鼠原版误判为蟑螂（0.67），优化版纠正为鼠（0.57，IoU=0.921）；001276.jpg 中橱柜底部的蛇原版产生两段重叠蛇框并把木地板出风口误报为蜈蚣（0.52），优化版输出单一完整蛇框（0.65，IoU=0.909）且误报清零。图 2-8 列出剩余典型错例：001294.jpg 暗角小鼠（面积 3.83%）虽有定位合格的候选框（IoU=0.598），但得分仅 0.126 低于锁定阈值；001191.jpg 弯曲细蛇仅框住下半段躯干（IoU=0.421 / 0.324）；001269.jpg 阴影细蛇漏检并将木纹墙角误报为蟑螂（0.562）。"
+        "从图 2-7 的单图检测框看：001296.jpg 中柜内角落的鼠原版完全漏检，优化版以 0.41 置信度命中（IoU=0.858）；001295.jpg 中水槽内的鼠原版误判为蟑螂（0.67），优化版纠正为鼠（0.57，IoU=0.921）；001276.jpg 中橱柜底部的蛇原版产生两段重叠蛇框并把木地板出风口误报为蜈蚣（0.52），优化版输出单一完整蛇框（0.65，IoU=0.909），该图中未出现误报。图 2-8 列出剩余典型错例：001294.jpg 暗角小鼠（面积 3.83%）虽有定位合格的候选框（IoU=0.598），但得分仅 0.126 低于锁定阈值；001191.jpg 弯曲细蛇仅框住下半段躯干（IoU=0.421 / 0.324）；001269.jpg 阴影细蛇漏检并将木纹墙角误报为蟑螂（0.562）。"
     )
 
     # ==================== 第 3 章（另起页，直接接英文摘要，零空页） ====================
@@ -347,13 +347,13 @@ def build_m6_report() -> None:
     b.h2("3.1 英文摘要")
     b.en_para("Abstract", bold=True, center=True, space_before=4)
     b.en_para(
-        "Detecting pests and small intruding animals in kitchen environments is difficult because targets often appear at small scales against cluttered backgrounds with uneven lighting. Based on Experiment 1 of Deep Learning and Its Applications, this project studies four-class object detection (centipede, cockroach, mouse, and snake) using lightweight YOLO detectors under a cross-scene evaluation protocol. A verified dataset of 1,384 images and 1,416 bounding boxes is organized into a general training set (1,196 images, 1,220 boxes), a general validation set (108 images, 115 boxes), and a held-out real-kitchen test set (80 images, 81 boxes) that remains sealed until final evaluation."
+        "Detecting pests and small animals entering kitchens is difficult because targets often appear at small scales against cluttered backgrounds with uneven lighting. Based on Experiment 1 of Deep Learning and Its Applications, this project studies four-class object detection (centipede, cockroach, mouse, and snake) using lightweight YOLO detectors under a cross-scene evaluation protocol. A verified dataset of 1,384 images and 1,416 bounding boxes is divided into a general training set (1,196 images, 1,220 boxes), a general validation set (108 images, 115 boxes), and a held-out test set of 80 images (81 boxes) captured in real kitchens, which remains sealed until final evaluation."
     )
     b.en_para(
         "Three lightweight models—YOLOv10n (end-to-end one-to-one head without NMS), YOLOv8n, and YOLOv5nu—are trained for 100 epochs under identical data splits, preprocessing, and hyperparameters on a single RTX 3070 Ti GPU. On the general validation set under native inference modes, YOLOv8n achieves the highest baseline mAP@0.5:0.95 of 57.68%, followed by YOLOv5nu (55.60%) and YOLOv10n (54.43%). Although YOLOv10n uses the fewest fused parameters (2.281 M) and the shortest post-processing time (0.358 ms per image), its mouse AP@0.5:0.95 (28.21%) lags behind YOLOv8n (41.89%)."
     )
     b.en_para(
-        "To address the scale drop observed between general training close-ups and real-kitchen images, two single-factor modifications are evaluated on YOLOv10n. Increasing the input resolution from 640 to 768 reduces validation mAP@0.5:0.95 to 54.06% (-0.37 percentage points) while raising memory usage to 3.66 GiB. In contrast, widening the random scale augmentation factor from 0.50 to 0.75 at 640 input improves validation mAP@0.5:0.95 to 59.08% (+4.66 percentage points), with mouse AP rising from 28.21% to 42.34%. In the one-time evaluation on the 80 real-kitchen test images with locked thresholds, the scale-augmented YOLOv10n reaches 47.70% mAP@0.5:0.95 (+5.04 percentage points over baseline YOLOv10n, higher than 44.78% for YOLOv8n and 42.31% for YOLOv5nu), 78.14% mAP@0.5 (+10.14 percentage points), and 75.00% micro-F1 (versus 74.68% for YOLOv8n and 72.85% for YOLOv5nu). Error inspection on kitchen test cases indicates that remaining failures concentrate on low-confidence detections of tiny mice in dark corners, partial bounding boxes on elongated curved snakes, and background textures mistaken for cockroaches."
+        "To address the scale difference between general training close-ups and test images captured in real kitchens, two single-factor modifications are evaluated on YOLOv10n. Increasing the input resolution from 640x640 to 768x768 raises mouse AP by 4.65 percentage points, but lowers overall validation mAP@0.5:0.95 to 54.06% (-0.37 percentage points) and increases memory usage to 3.66 GiB. In contrast, widening the random scale augmentation factor from 0.50 to 0.75 at an input resolution of 640x640 improves validation mAP@0.5:0.95 to 59.08% (+4.66 percentage points), with mouse AP rising from 28.21% to 42.34%. In the one-time evaluation on the 80 kitchen test images with locked thresholds, the scale-augmented YOLOv10n reaches 47.70% mAP@0.5:0.95 (+5.04 percentage points over baseline YOLOv10n), outperforming YOLOv8n (44.78%) and YOLOv5nu (42.31%). Its kitchen mAP@0.5 reaches 78.14% (+10.14 percentage points), and its micro-F1 reaches 75.00% versus 74.68% for YOLOv8n and 72.85% for YOLOv5nu. Error inspection on kitchen test cases shows that remaining failures concentrate on low-confidence detections of tiny mice in dark corners, partial bounding boxes on elongated curved snakes, and background textures mistaken for cockroaches."
     )
     b.en_para(
         "Keywords: Smart kitchen object detection; YOLOv10; End-to-end detection; Cross-scene evaluation; Scale augmentation; Failure case analysis",
@@ -375,12 +375,12 @@ def build_m6_report() -> None:
     # ---- 3.2 英文章节选写 ----
     b.h2("3.2 英文章节选写")
     b.para(
-        "本节选取总报告第五章核心内容“三模型在通用验证集上的对比实验与结果分析”进行英文撰写，与图 2-3、图 2-4 及 M4 实测数据一致。下文中节号 5.2 沿用总报告规划，表号与图号按本文第 2、3 章顺编（Table 3-1 对应本文表 3-1，Fig. 2-3 与 Fig. 2-4 对应本文图 2-3 与图 2-4），文献 [7] 为第 4.5 节所列 Ultralytics 官方文档，英文正文后附逐段中文对照。"
+        "本节选取总报告第五章核心内容“三模型在通用验证集上的对比实验与结果分析”进行英文撰写，与图 2-3、图 2-4 及 M4 实测数据一致。下文中节号 5.2 沿用总报告规划，文献 [7] 为第 4.5 节所列 Ultralytics 官方文档，英文正文后附逐段中文对照。"
     )
 
     b.en_para("5.2 Comparative Experiments and Result Analysis on the General Validation Set", bold=True, space_before=4)
     b.en_para(
-        "To evaluate lightweight detectors under controlled conditions, YOLOv10n [2], YOLOv8n [7], and YOLOv5nu [7] are trained for 100 epochs on the same 1,196 training images and assessed on the 108 general validation images (115 ground-truth boxes). All models share an input size of 640x640, batch size 16, SGD optimizer (initial learning rate 0.01, momentum 0.937, weight decay 0.0005, 3 warmup epochs), random seed 20261130, automatic mixed precision, and disabled class remapping to avoid mismatches with the COCO computer-mouse class. Each model selects its best checkpoint by in-training validation mAP@0.5:0.95 and is then independently verified in its native inference mode: YOLOv10n uses the one-to-one end-to-end branch (nms=False) [2], whereas YOLOv8n and YOLOv5nu retain standard NMS with an IoU threshold of 0.70 [3]."
+        "To evaluate lightweight detectors under controlled conditions, YOLOv10n [2], YOLOv8n [7], and YOLOv5nu [7] are trained for 100 epochs on the same 1,196 training images and assessed on the 108 general validation images (115 ground-truth boxes). All models share an input resolution of 640x640, batch size 16, SGD optimizer (initial learning rate 0.01, momentum 0.937, weight decay 0.0005, 3 warmup epochs), random seed 20261130, automatic mixed precision, and disabled class remapping to avoid mismatches with the COCO computer-mouse class. The best checkpoint for each model was selected by in-training validation mAP@0.5:0.95 and independently verified in its native inference mode: YOLOv10n uses the one-to-one end-to-end branch (nms=False) [2], whereas YOLOv8n and YOLOv5nu retain standard NMS with an IoU threshold of 0.70 [3]."
     )
     b.tab(
         "Table 3-1　Native Validation Results of Three Lightweight YOLO Models (108 Images, 115 Boxes)",
@@ -406,7 +406,7 @@ def build_m6_report() -> None:
         "As summarized in Table 3-1 and illustrated in Fig. 2-3, YOLOv8n ranks first on both mAP@0.5 (90.39%) and mAP@0.5:0.95 (57.68%), followed by YOLOv5nu (87.08% and 55.60%) and YOLOv10n (84.92% and 54.43%). Notably, the 3.25-percentage-point gap in overall mAP@0.5:0.95 between YOLOv10n and YOLOv8n is dominated by the mouse class: YOLOv10n obtains 28.21% AP@0.5:0.95 on mice versus 41.89% for YOLOv8n, while their scores on centipede (65.34% vs. 65.61%), cockroach (55.50% vs. 53.85%), and snake (68.65% vs. 69.35%) are close. In addition, the same epoch-73 YOLOv10n weights score 58.42% under the compatible NMS validation path versus 54.43% under the native one-to-one branch, showing a 3.99-percentage-point difference between the two validation paths."
     )
     b.en_para(
-        "Regarding inference speed at batch size 1 on RTX 3070 Ti (Table 3-1), YOLOv10n cuts post-processing latency to 0.358 ms per image compared with 0.958 ms for YOLOv8n and 0.964 ms for YOLOv5nu, consistent with the NMS-free design reported in [2]. However, its forward pass takes slightly longer, resulting in a total single-image latency of 7.479 ms versus 7.085 ms for YOLOv8n. Confidence threshold scanning across eight levels from 0.10 to 0.50 (Fig. 2-4) shows that raising the threshold from 0.25 to 0.30 reduces false positives from 17 to 14 for YOLOv10n (micro-F1 84.82%) and from 21 to 17 for YOLOv8n (87.18%) without losing true positives, while YOLOv5nu peaks at 0.40 (85.59%, false positives down from 27 to 16). Qualitative inspection on multi-mouse image 000511.jpg further shows that YOLOv10n, YOLOv8n, and YOLOv5nu match 0, 1, and 3 of the 4 tightly clustered mice at threshold 0.25; together with the mouse AP gap above, these results suggest that mouse localization and small-target recall are the main issues to address in subsequent YOLOv10n optimization."
+        "Regarding inference speed at batch size 1 on RTX 3070 Ti (Table 3-1), YOLOv10n cuts post-processing latency to 0.358 ms per image compared with 0.958 ms for YOLOv8n and 0.964 ms for YOLOv5nu, consistent with the NMS-free design reported in [2]. However, its forward pass takes slightly longer, resulting in a total single-image latency of 7.479 ms versus 7.085 ms for YOLOv8n. Confidence threshold scanning across eight levels from 0.10 to 0.50 (Fig. 2-4) shows that raising the threshold from 0.25 to 0.30 reduces false positives from 17 to 14 for YOLOv10n (micro-F1 84.82%) and from 21 to 17 for YOLOv8n (87.18%) without losing true positives, while YOLOv5nu peaks at 0.40 (85.59%, false positives down from 27 to 16). Qualitative inspection on an image containing multiple mice (000511.jpg) further shows that YOLOv10n, YOLOv8n, and YOLOv5nu match 0, 1, and 3 of the 4 tightly clustered mice at threshold 0.25; together with the mouse AP gap above, these results suggest that mouse localization and small-target recall are the main issues to address in subsequent YOLOv10n optimization."
     )
 
     b.para("对应中文对照（第五章 5.2 节）", size=11.5, bold=True, indent=False, keep=True, space_before=6, space_after=3)
@@ -442,7 +442,7 @@ def build_m6_report() -> None:
     # ---- 3.4 英文写作自查与AI润色声明 ----
     b.h2("3.4 英文写作自查与AI润色声明")
     b.para(
-        "完成初稿后逐项检查以下细节：指标写法统一采用 mAP@0.5、mAP@0.5:0.95、micro-F1 与 AP@0.5:0.95，类别名称统一为 centipede / cockroach / mouse / snake，所有百分数保留两位小数，与中文表、图及 JSON 实测值一致；英文摘要包含 6 个关键词并以分号隔开；英文章节中引用的表 3-1、图 2-3、图 2-4 及文献序号 [2][3][7] 均与正文对应。英文写作由本人确定论述提纲与全部实验数据，借助 AI 工具进行语序与冠词润色后，由本人逐句核对专业术语与实验数值，具体使用记录已列入附录 F《AI 使用声明表》。"
+        "完成初稿后逐项检查以下细节：指标写法统一采用 mAP@0.5、mAP@0.5:0.95、micro-F1 与 AP@0.5:0.95，类别名称统一为 centipede / cockroach / mouse / snake，中英文摘要及模型性能对比表中的评价指标统一保留两位小数；英文摘要包含 6 个关键词并以分号隔开；英文章节中引用的表 3-1、图 2-3、图 2-4 及文献序号 [2][3][7] 均与正文对应。英文写作由本人确定论述提纲与全部实验数据，借助 AI 工具进行语序与冠词润色后，由本人逐句核对专业术语与实验数值，具体使用记录已列入附录 F《AI 使用声明表》。"
     )
 
     # ==================== 第 4 章（自然衔接） ====================
@@ -473,13 +473,13 @@ def build_m6_report() -> None:
         [
             ["章号与章名", "对应核心要素", "来源", "命名与拆分理由"],
             ["第1章 绪论与相关研究", "选题背景、目标、文献综述", "选题/二阶段", "交代智能厨房四类检测场景及近3年中英文文献依据。"],
-            ["第2章 实验环境与数据准备", "数据来源、字典、EDA", "M1", "交代 1384 图/1416 框来源、跨场景尺度落差与封存纪律。"],
+            ["第2章 实验环境与数据准备", "数据来源、字典、EDA", "M1", "说明 1384 图/1416 框来源、目标尺度差异及测试集的使用原则。"],
             ["第3章 数据清洗与数据增强", "清洗规则、增强与基线复现", "M2", "目标检测无手工表格特征，将“特征工程”适配为清洗与图像增强，并交代教材基线复现。"],
             ["第4章 检测模型原理与实验设计", "三模型原理、选型与初训", "M3", "说明 YOLOv10n/v8n/v5nu 结构差异、统一超参及 10 轮初训与双解码口径。"],
             ["第5章 三模型对比实验与结果分析", "公平对比、阈值调参（含英文章节）", "M4 + M6", "集中呈现 100 轮原生对比、时延测速与阈值扫描，并将 5.2 节作为英文章节。"],
-            ["第6章 YOLOv10n优化与厨房场景验证", "单因素消融与一次性厨房终测", "M5", "单独成章突出 768 负向淘汰、0.75 缩放胜出及 80 张厨房实拍泛化结果。"],
+            ["第6章 YOLOv10n优化与厨房场景验证", "单因素消融与一次性厨房终测", "M5", "比较提高输入分辨率和扩大随机缩放范围的实验效果，并汇报 80 张厨房实拍终测结果。"],
             ["第7章 可视化分析与失败案例归因", "结果可视化与错例定位", "M5 + M6", "将检测框对比图与三类典型错例归因合并单列，直观支撑改进方向。"],
-            ["第8章 总结与展望", "全文结论与后续工作", "M6 汇总", "收束全文实测结论，提出针对暗角小目标与细长蛇身的后续方案。"],
+            ["第8章 总结与展望", "全文结论与后续工作", "M6 汇总", "总结实验结果，提出针对暗角小目标与细长蛇身的后续方案。"],
         ],
         widths=[3.6, 2.7, 1.8, 6.3],
         font_size=8.8,
@@ -488,7 +488,7 @@ def build_m6_report() -> None:
 
     b.h2("4.3 不同题目的正文结构适配说明")
     b.para(
-        "本题属于 A 类计算机视觉目标检测任务，与传统表格机器学习任务存在两点结构差异：其一，图像检测不涉及手工构造数值特征，因此将“特征工程”具体适配为第 3 章的“数据清洗与数据增强”，重点阐述 Letterbox 缩放、Mosaic 拼接、随机缩放与关闭类别重映射（cls_remap=False）的工程依据；其二，由于本项目设置独立封存的厨房实拍测试集，且 M4 三模型对照与 M5 单因素优化各具完整数据链，因此将“实验结果与分析”拆分为第 5 章（通用验证集公平对比）与第 6 章（单因素消融与跨场景终测），并将视觉检测框对比与错例剖析单列为第 7 章。表 4-3 列出总报告各章与图 4-1 技术路线图各里程碑的对应关系。"
+        "本题属于 A 类计算机视觉目标检测任务，与传统表格机器学习任务存在两点结构差异：其一，图像检测不涉及手工构造数值特征，因此将“特征工程”具体适配为第 3 章的“数据清洗与数据增强”，重点阐述 Letterbox 缩放、Mosaic 拼接、随机缩放与关闭类别重映射（cls_remap=False）的工程依据；其二，由于本项目设置独立封存的厨房实拍测试集，且 M4 三模型对照与 M5 单因素优化的目的和评价内容不同，因此将“实验结果与分析”拆分为第 5 章（通用验证集公平对比）与第 6 章（单因素消融与跨场景终测），并将视觉检测框对比与错例剖析单列为第 7 章。表 4-3 列出总报告各章与图 4-1 技术路线图各里程碑的对应关系。"
     )
     b.tab(
         "表4-3　总报告正文目录与技术路线图（M1—M7）对应关系",
@@ -568,7 +568,7 @@ def build_m6_report() -> None:
 
     b.h2("5.1 本周初步结论与待完善清单")
     b.para(
-        "截至本周，项目已形成 9 张精选核心图表（含新增的厨房优化前后同图检测框对比图与技术路线图）、规范英文摘要（含 6 个关键词及中文对照）、三模型对比英文章节（含完整中文对照）、4 篇近 3 年英文文献引用核对表、总报告 8 章最终架构以及学习体会初稿。全部实验数值均直接取自 M1—M5 锁定记录，未引入任何新训练变动。第 16 周需完成的完善项已归档至附录 D，主要为合并总报告正文、插入 Word 公式编辑器公式、设置分节页码、整理一键复现 README 与制作答辩 PPT。"
+        "截至本周，项目已整理 9 张图表（含新增的厨房优化前后同图检测框对比图与技术路线图）、中英文摘要（含 6 个关键词及中文对照）、三模型对比英文章节（含完整中文对照）、4 篇近 3 年英文文献引用核对表、总报告 8 章目录以及学习体会初稿。第 16 周需完成的完善项已归档至附录 D，主要为合并总报告正文、插入 Word 公式编辑器公式、设置分节页码、整理一键复现 README 与制作答辩 PPT。"
     )
 
     b.h2("5.2 第16周定稿、代码仓库整理与答辩PPT准备")
@@ -578,7 +578,7 @@ def build_m6_report() -> None:
 
     b.h2("5.3 实验日志、代码仓库提交记录与AI使用声明检查")
     b.para(
-        "本周已核对截至第 15 周的实验日志（附录 E 表 E-1）、本地 Git 仓库截至 1983f32 的 10 次主要里程碑提交记录（表 E-2，后续排版微调提交以仓库实时日志为准，已满足 ≥8 次要求）以及 4 列格式《AI 使用声明表》（附录 F 表 F-1）。全部图表编号、模型名称与实验数值均与 M1—M5 保持一致。"
+        "本周已核对截至第 15 周的实验日志（附录 E 表 E-1）、本地 Git 仓库截至 1983f32 的 10 次主要里程碑提交记录（表 E-2，后续排版微调提交以仓库实时日志为准，已满足 ≥8 次要求）以及 4 列格式《AI 使用声明表》（附录 F 表 F-1）。核查重点包括三模型验证指标、单因素消融数值、厨房终测命中与误报计数以及图 2-1 至图 4-1 的编号对应关系。"
     )
 
     # ==================== 附录 A（自然衔接，杜绝前页孤行空白） ====================
@@ -648,7 +648,7 @@ def build_m6_report() -> None:
         "表C-1　近3年英文科技文献精炼阅读笔记与总报告引用位置",
         [
             ["文献", "核心内容与方法要点", "对本项目的直接作用与引用位置"],
-            ["[2] Wang A 等 (2024), NeurIPS", "提出一致的双重标签分配（训练期一对多+一对一并行，推理期仅保留一对一分支）与效率-精度驱动架构，实现免 NMS 实时检测。", "确立本项目主线模型 YOLOv10n，解释 M4 中原生推理（nms=False）与兼容 NMS 路径差 3.99 个百分点及后处理仅 0.358 ms 的原因。引用：第 1、4、5、6 章。"],
+            ["[2] Wang A 等 (2024), NeurIPS", "提出一致的双重标签分配（训练期一对多+一对一并行，推理期仅保留一对一分支）与效率-精度驱动架构，实现免 NMS 实时检测。", "确立本项目主线模型 YOLOv10n，为理解 M4 中双检测头推理路径设计（本地实测两条路径相差 3.99 个百分点，原生后处理耗时 0.358 ms）提供结构依据。引用：第 1、4、5、6 章。"],
             ["[3] Zou Z 等 (2023), Proc. IEEE", "系统梳理目标检测演进、多尺度特征融合与 COCO 多 IoU 阈值 AP 评价体系，总结小目标特征丢失与密集遮挡难点。", "作为本项目选取 mAP@0.5:0.95 主指标、NMS IoU 阈值设定及分析验证集小目标/多鼠遮挡的理论依据。引用：第 1、4、5 章。"],
             ["[4] Ong S Q 等 (2026), JIPM", "在 97 处真实餐饮场所布设粘捕板采集蟑螂图像，对比多代 YOLO 模型并结合现场背景讨论实用监测流程。", "提供餐饮/厨房害虫视觉监测的实际应用参照，印证实验室/通用图到真实厨房环境的域落差问题。引用：第 1、2、6 章。"],
             ["[5] Zhao Y 等 (2024), CVPR", "提出 RT-DETR 实时端到端检测框架，指出在对比实时检测器速度时必须把 NMS 后处理开销纳入统一端到端时延口径。", "指导本项目在 M4 中区分纯前向耗时、后处理耗时与 batch=1 端到端总时延，避免只看前向速度得出片面结论。引用：第 1、4 章。"],
@@ -683,10 +683,10 @@ def build_m6_report() -> None:
         [
             ["日期", "阶段", "完成任务与实测结果", "发现问题与处理"],
             ["2026-11-27", "二阶段", "完成 4 篇英文与 2 篇中文核心文献精读，绘制 YOLOv10 原理图与技术路线图。", "确认数据需分离通用训练/验证与独立厨房测试集。"],
-            ["2026-11-30", "M1—M2", "完成 1384 图/1416 框 EDA 与 23 张疑点图人工清洗；复现 YOLOv10n 100 轮基线（兼容验证 58.42%）。", "发现 COCO mouse 鼠标标签错配，统一锁定 cls_remap=False。"],
+            ["2026-11-30", "M1—M2", "完成 1384 图/1416 框 EDA，逐张复核 23 张疑点图并按结果保留、修正或排除；复现 YOLOv10n 100 轮基线（兼容验证 58.42%）。", "发现 COCO mouse 鼠标标签错配，统一锁定 cls_remap=False。"],
             ["2026-12-09", "M3", "完成 YOLOv10n、YOLOv8n、YOLOv5nu 前 10 轮初训与原生/兼容口径核查。", "确认 YOLOv10n 原生一对一分支与兼容 NMS 存在口径差，后续统一按原生模式对比。"],
             ["2026-12-14", "M4—M5", "完成三模型 100 轮原生对比（v8n 57.68% > v5nu 55.60% > v10n 54.43%）；完成 768 与 0.75 单因素消融及 80 图厨房一次性终测（0.75 组 47.70%）。", "768 分辨率反降 0.37 百分点且显存增至 3.66 GiB，未予采用；归档三例厨房失败诊断图。"],
-            ["2026-12-14", "M6", "归档 M6 官方模板；编写 figures_m6.py 生成厨房优化前后检测框对比图并提取技术路线图；完成中英文摘要、三模型对比英文章节、总报告 8 章架构与学习体会初稿。", "肉眼核查发现 001295.jpg 原版实为将鼠误判为蟑螂（0.67），即时修正图列标题确保图文一致。"],
+            ["2026-12-14", "M6", "归档 M6 官方模板；编写 figures_m6.py 生成厨房优化前后检测框对比图并提取技术路线图；完成中英文摘要、三模型对比英文章节、总报告 8 章架构与学习体会初稿。", "复核预测结果后，修正了 001295.jpg 的误分类说明。"],
         ],
         widths=[1.95, 1.45, 5.9, 5.1],
         font_size=8.6,
